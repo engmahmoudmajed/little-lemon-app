@@ -1,6 +1,63 @@
 # Little Lemon Restaurant API
 
-A Django REST Framework API for managing restaurant bookings and menu items for Little Lemon restaurant.
+> **Meta Back-End Developer Capstone Project**  
+> A Django REST Framework API for managing restaurant bookings and menu items for Little Lemon restaurant.
+
+---
+
+## 📝 For Peer Reviewers
+
+### API Endpoints to Test
+
+Please test the following API endpoints using Insomnia or Postman:
+
+#### 1. User Registration & Authentication
+
+```
+POST /auth/users/              # Register a new user
+POST /auth/token/login/        # Login and get auth token
+POST /auth/token/logout/       # Logout
+```
+
+#### 2. Menu Items API (No Authentication Required)
+
+```
+GET    /api/menu/items         # Get all menu items
+POST   /api/menu/items         # Create a menu item
+GET    /api/menu/items/{id}    # Get single menu item
+PUT    /api/menu/items/{id}    # Update menu item
+PATCH  /api/menu/items/{id}    # Partial update menu item
+DELETE /api/menu/items/{id}    # Delete menu item
+```
+
+#### 3. Table Bookings API (Authentication Required)
+
+```
+GET    /api/booking/tables/       # Get all bookings
+POST   /api/booking/tables/       # Create a booking
+GET    /api/booking/tables/{id}/  # Get single booking
+PUT    /api/booking/tables/{id}/  # Update booking
+PATCH  /api/booking/tables/{id}/  # Partial update booking
+DELETE /api/booking/tables/{id}/  # Delete booking
+```
+
+#### 4. Admin Panel
+
+```
+/admin/                        # Django admin interface
+Username: admin
+Password: admin123
+```
+
+### Testing Instructions
+
+1. **Start the server**: `python manage.py runserver`
+2. **Register a user**: POST to `/auth/users/` with username and password
+3. **Get auth token**: POST to `/auth/token/login/` with credentials
+4. **Test authenticated endpoints**: Add header `Authorization: Token <your-token>`
+5. **Run unit tests**: `python manage.py test restaurant`
+
+---
 
 ## 🚀 Features
 
