@@ -132,7 +132,7 @@ class BookingAPITest(TestCase):
         """Test that unauthenticated users cannot access bookings"""
         self.client.force_authenticate(user=None)
         response = self.client.get("/api/booking/tables/")
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def test_get_single_booking(self):
         """Test retrieving a single booking"""

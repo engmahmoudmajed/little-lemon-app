@@ -177,6 +177,67 @@ curl -X POST http://127.0.0.1:8000/api/booking/tables/ \
 curl -X GET http://127.0.0.1:8000/api/menu/items
 ```
 
+````
+
+## ✅ Testing
+
+### Running Unit Tests
+
+The project includes comprehensive unit tests covering:
+- Model creation and methods
+- All API endpoints (GET, POST, PUT, PATCH, DELETE)
+- Authentication and authorization
+- User registration and login
+
+**Run all tests:**
+```bash
+python manage.py test restaurant
+````
+
+**Run tests with verbose output:**
+
+```bash
+python manage.py test restaurant -v 2
+```
+
+**Test Coverage:**
+
+- ✅ 19 unit tests
+- ✅ MenuItem model tests
+- ✅ Booking model tests
+- ✅ Menu API endpoints (all HTTP methods)
+- ✅ Booking API endpoints with authentication
+- ✅ User authentication (registration & login)
+
+### API Testing with Insomnia/Postman
+
+You can test the API using Insomnia or Postman:
+
+1. **Import the endpoints** from the API Endpoints section
+2. **For authenticated endpoints**, first register a user and get a token:
+   - POST to `/auth/token/login/` with username and password
+   - Copy the `auth_token` from the response
+   - Add header: `Authorization: Token <your-token>`
+
+## 🗂️ Version Control
+
+This project uses Git for version control.
+
+**Initialize repository:**
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+```
+
+**Check status:**
+
+```bash
+git status
+git log
+```
+
 ## 🛠️ Technologies Used
 
 - **Django 6.0**: Web framework
