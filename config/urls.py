@@ -14,21 +14,47 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 from restaurant import views
 from rest_framework.authtoken.views import obtain_auth_token
 from restaurant.views import index
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.reverse import reverse
+
+
+@api_view(["GET"])
+def api_root(request, format=None):
+    """
+    API Root - Welcome to Little Lemon Restaurant API
+    """
+    return Response(
+        {
+            "message": "Welcome to Little Lemon Restaurant API",
+            "endpoints": {
+                "menu-items": request.build_absolute_uri("/api/menu/items"),
+                "bookings": request.build_absolute_uri("/api/booking/tables/"),
+                "user-registration": request.build_absolute_uri("/auth/users/"),
+                "user-login": request.build_absolute_uri("/auth/token/login/"),
+                "admin-panel": request.build_absolute_uri("/admin/"),
+            },
+        }
+    )
+
+
 router = routers.DefaultRouter()
-router.register(r'tables', views.BookingViewSet)
+router.register(r"tables", views.BookingViewSet)
 
 urlpatterns = [
-    path('', index),
-    path('admin/', admin.site.urls),
-    path('api/menu/', include('restaurant.urls')),
-    path('api/booking/', include(router.urls)),
-    path('auth/', include('djoser.urls')),
-    path('auth/', include('djoser.urls.authtoken')),
-    path('api-token-auth', obtain_auth_token),
+    path("", index, name="home"),
+    path("admin/", admin.site.urls),
+    path("api/", api_root, name="api-root"),
+    path("api/menu/", include("restaurant.urls")),
+    path("api/booking/", include(router.urls)),
+    path("auth/", include("djoser.urls")),
+    path("auth/", include("djoser.urls.authtoken")),
+    path("api-token-auth", obtain_auth_token),
 ]
