@@ -1,0 +1,210 @@
+# Little Lemon Restaurant API
+
+A Django REST Framework API for managing restaurant bookings and menu items for Little Lemon restaurant.
+
+## 🚀 Features
+
+- **Menu Management**: Create, read, update, and delete menu items
+- **Booking System**: Manage table reservations with authentication
+- **User Authentication**: Token-based authentication using Djoser
+- **REST API**: RESTful endpoints for all resources
+- **Admin Interface**: Django admin panel for easy management
+
+## 📋 Prerequisites
+
+- Python 3.14
+- pipenv
+
+## 🔧 Installation
+
+1. **Clone the repository**
+
+   ```bash
+   cd /path/to/little-lemon-project
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pipenv install
+   ```
+
+3. **Activate virtual environment**
+
+   ```bash
+   pipenv shell
+   ```
+
+4. **Run migrations**
+
+   ```bash
+   python manage.py migrate
+   ```
+
+5. **Create a superuser (optional)**
+
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+6. **Start the development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+The API will be available at `http://127.0.0.1:8000/`
+
+## 📦 Project Structure
+
+```
+little-lemon-project/
+├── config/               # Project configuration
+│   ├── settings.py      # Django settings
+│   ├── urls.py          # Main URL configuration
+│   └── wsgi.py          # WSGI configuration
+├── restaurant/          # Main app
+│   ├── models.py        # Data models (Booking, MenuItem)
+│   ├── views.py         # API views
+│   ├── serializers.py   # DRF serializers
+│   ├── urls.py          # App URL patterns
+│   └── migrations/      # Database migrations
+├── templates/           # HTML templates
+├── Pipfile             # Python dependencies
+└── manage.py           # Django management script
+```
+
+## 🗄️ Data Models
+
+### Booking
+
+- `name`: CharField (max 255 characters)
+- `no_of_guests`: IntegerField
+- `booking_date`: DateField
+
+### MenuItem
+
+- `dish`: CharField (max 50 characters)
+- `price`: DecimalField (5 digits, 2 decimal places)
+- `inventory`: IntegerField
+
+## 🔗 API Endpoints
+
+### Menu Items
+
+| Method | Endpoint               | Description                   | Authentication |
+| ------ | ---------------------- | ----------------------------- | -------------- |
+| GET    | `/api/menu/items`      | List all menu items           | No             |
+| POST   | `/api/menu/items`      | Create a new menu item        | No             |
+| GET    | `/api/menu/items/<id>` | Retrieve a specific menu item | No             |
+| PUT    | `/api/menu/items/<id>` | Update a menu item            | No             |
+| DELETE | `/api/menu/items/<id>` | Delete a menu item            | No             |
+
+### Bookings (Table Reservations)
+
+| Method | Endpoint                    | Description                 | Authentication |
+| ------ | --------------------------- | --------------------------- | -------------- |
+| GET    | `/api/booking/tables/`      | List all bookings           | Required       |
+| POST   | `/api/booking/tables/`      | Create a new booking        | Required       |
+| GET    | `/api/booking/tables/<id>/` | Retrieve a specific booking | Required       |
+| PUT    | `/api/booking/tables/<id>/` | Update a booking            | Required       |
+| DELETE | `/api/booking/tables/<id>/` | Delete a booking            | Required       |
+
+### Authentication
+
+| Method | Endpoint              | Description                      |
+| ------ | --------------------- | -------------------------------- |
+| POST   | `/auth/users/`        | Register a new user              |
+| POST   | `/auth/token/login/`  | Login and get token              |
+| POST   | `/auth/token/logout/` | Logout                           |
+| POST   | `/api-token-auth`     | Alternative token authentication |
+
+## 🔐 Authentication
+
+This API uses token-based authentication. To access protected endpoints:
+
+1. **Register a user**:
+
+   ```bash
+   curl -X POST http://127.0.0.1:8000/auth/users/ \
+     -H "Content-Type: application/json" \
+     -d '{"username":"testuser","password":"testpass123"}'
+   ```
+
+2. **Get authentication token**:
+
+   ```bash
+   curl -X POST http://127.0.0.1:8000/auth/token/login/ \
+     -H "Content-Type: application/json" \
+     -d '{"username":"testuser","password":"testpass123"}'
+   ```
+
+3. **Use token in requests**:
+   ```bash
+   curl -X GET http://127.0.0.1:8000/api/booking/tables/ \
+     -H "Authorization: Token <your-token-here>"
+   ```
+
+## 📝 Example API Usage
+
+### Create a Menu Item
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/menu/items \
+  -H "Content-Type: application/json" \
+  -d '{
+    "dish": "Pasta Carbonara",
+    "price": "12.99",
+    "inventory": 25
+  }'
+```
+
+### Create a Booking (Authenticated)
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/booking/tables/ \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Token <your-token>" \
+  -d '{
+    "name": "John Doe",
+    "no_of_guests": 4,
+    "booking_date": "2026-02-10"
+  }'
+```
+
+### Get All Menu Items
+
+```bash
+curl -X GET http://127.0.0.1:8000/api/menu/items
+```
+
+## 🛠️ Technologies Used
+
+- **Django 6.0**: Web framework
+- **Django REST Framework**: API toolkit
+- **Djoser**: Authentication endpoints
+- **SQLite**: Database (default)
+- **Pipenv**: Dependency management
+
+## 👥 Admin Panel
+
+Access the Django admin panel at `http://127.0.0.1:8000/admin/`
+
+**Default Admin Credentials:**
+
+- **Username:** `admin`
+- **Password:** `admin123`
+- **Email:** `admin@littlelemon.com`
+
+> **Note:** These are development credentials. For production, create a strong password using `python manage.py createsuperuser`
+
+## 📄 License
+
+This project is for educational purposes.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📞 Support
+
+For issues or questions, please open an issue in the repository.
